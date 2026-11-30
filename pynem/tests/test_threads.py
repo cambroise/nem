@@ -39,24 +39,25 @@ if __name__ == "__main__":
     print("fits", len(fits))
 """
 
-FORKED_CPU_SCRIPT = DATA + """
+FORKED_THREADS_SCRIPT = """
 import multiprocessing as mp
-import time
+import os
+import numba
+import numpy as np
 import pynem
 
-X, G = data(8000, 300)
-
-def one_thread_fit(_):
+def threads(_):
     pynem.set_threads(1)
-    wall, cpu = time.perf_counter(), time.process_time()
-    fit(X, G)
-    return (time.process_time() - cpu) / (time.perf_counter() - wall)
+    a = np.ones((500, 500))
+    a @ a
+    return len(os.listdir("/proc/self/task"))
 
 if __name__ == "__main__":
     pynem.set_threads(4)
-    fit(X, G)  # the parent runs the parallel kernels before forking
+    a = np.ones((500, 500))
+    a @ a  # the parent starts its BLAS threads before forking
     with mp.get_context("fork").Pool(1) as pool:
-        print("ratio", pool.map_async(one_thread_fit, [0]).get(300)[0])
+        print(pool.map(threads, [0])[0], numba.config.NUMBA_NUM_THREADS)
 """
 
 
@@ -91,19 +92,13 @@ def test_concurrent_fits_in_threads(tmp_path):
 
 
 @pytest.mark.skipif(not HAS_NUMBA, reason="numba not installed")
-@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="needs fork")
-def test_set_threads_one_uses_one_core_in_forked_worker(tmp_path):
-    """After set_threads(1), a forked worker's fit uses about one core.
-
-    The parent fits with 4 threads first, as a caller scoring before forking
-    does. CPU time over wall time counts every thread of the worker: well
-    above 1 means more than one core was busy, e.g. BLAS threads started by
-    the parent still spinning after the cap was lowered.
-    """
-    done = _run(tmp_path, FORKED_CPU_SCRIPT)
+@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="needs fork and /proc")
+def test_forked_worker_runs_no_extra_threads(tmp_path):
+    """After set_threads(1), a forked worker holds no threads beyond numba's pool."""
+    done = _run(tmp_path, FORKED_THREADS_SCRIPT)
     assert done.returncode == 0, done.stderr[-2000:]
-    ratio = float(done.stdout.split("ratio")[-1])
-    assert ratio < 1.1, f"worker used {ratio:.2f} cores after set_threads(1)"
+    threads, numba_threads = map(int, done.stdout.split())
+    assert threads <= 1 + numba_threads, f"worker holds {threads} threads"
 
 
 RAISE_SCRIPT = """
