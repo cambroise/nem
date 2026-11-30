@@ -27,10 +27,11 @@ def set_threads(n):
     """
     n = max(1, int(n))
     _forksafe_layer()
+    if numba is None:
+        threadpool_limits(n)
+        return None
     if any(lib["num_threads"] > 1 for lib in threadpool_info()):
         threadpool_limits(1)
-    if numba is None:
-        return None
     n = min(n, numba.config.NUMBA_NUM_THREADS)
     numba.set_num_threads(n)
     return n
