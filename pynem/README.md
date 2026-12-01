@@ -3,7 +3,7 @@
 [![PyPI](https://img.shields.io/pypi/v/pynem)](https://pypi.org/project/pynem/)
 [![Tests](https://github.com/cambroise/nem/actions/workflows/tests.yml/badge.svg)](https://github.com/cambroise/nem/actions/workflows/tests.yml)
 [![Docs](https://readthedocs.org/projects/pynem/badge/?version=latest)](https://pynem.readthedocs.io/en/latest/)
-[![Python](https://img.shields.io/badge/python-3.9%E2%80%933.13-blue)](https://www.python.org)
+[![Python](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue)](https://www.python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/cambroise/nem/blob/main/pynem/LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20627688.svg)](https://doi.org/10.5281/zenodo.20627688)
 

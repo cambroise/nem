@@ -6,6 +6,24 @@ to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.6.2] — 2026-12-01
+
+### Changed
+- Stable sorts in `init="sort"` and the empty-class revival, so tied values are
+  ordered the same way on every CPU (#12).
+- Numba defaults to its fork-safe threading layer, so a worker pool started
+  after a fit doesn't hang. `NUMBA_THREADING_LAYER` still overrides it (#13).
+- The `fast` extra installs `tbb` on Linux x86_64 and Windows AMD64. Where Numba
+  can load it, fits can also run from concurrent threads (#13).
+- `threadpoolctl` is a required dependency (#13).
+
+### Added
+- `set_threads(n)` caps the Numba threads at `n` and keeps BLAS on one thread;
+  without Numba, it caps BLAS at `n` threads (#13).
+
+### Removed
+- Python 3.9 support (#14).
+
 ## [0.6.1] — 2026-10-23
 
 Performance release (contributed by Teo Lemane, #9). No change to the
@@ -113,7 +131,8 @@ scikit-learn-style API; no change to the clustering behaviour.
   Bernoulli families, `nem`/`ncem`/`gem`, dispersion and proportion models),
   with a scikit-learn-style API, I/O for `.str`/`.dat`/`.nei`, and visualization.
 
-[Unreleased]: https://github.com/cambroise/nem/compare/pynem-v0.6.1...HEAD
+[Unreleased]: https://github.com/cambroise/nem/compare/pynem-v0.6.2...HEAD
+[0.6.2]: https://github.com/cambroise/nem/compare/pynem-v0.6.1...pynem-v0.6.2
 [0.6.1]: https://github.com/cambroise/nem/compare/pynem-v0.6.0...pynem-v0.6.1
 [0.6.0]: https://github.com/cambroise/nem/compare/pynem-v0.5.0...pynem-v0.6.0
 [0.5.0]: https://github.com/cambroise/nem/releases/tag/pynem-v0.5.0
