@@ -6,6 +6,9 @@ to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- `M`, the pseudo-likelihood, now normalises each node's class prior with the class proportions, as the E-step does. It used to count the prior twice, once in `Z` and once in `D`.
+
 ## [0.6.2] — 2026-12-01
 
 ### Changed

@@ -686,10 +686,9 @@ class NEM:
             L = (max_log[finite].ravel() + np.log(np.maximum(sum_exp, PROB_FLOOR))).sum()
 
         # Z and M (Markovian pseudo-likelihood)
-        beta_con = beta * contexts
-        max_bc = np.max(beta_con, axis=1)
-        Z_vals = max_bc + np.log(np.sum(np.exp(beta_con - max_bc[:, None]),
-                                        axis=1))
+        log_prior = beta * contexts + np.log(np.maximum(params["proportions"], PROB_FLOOR))
+        max_lp = np.max(log_prior, axis=1)
+        Z_vals = max_lp + np.log(np.sum(np.exp(log_prior - max_lp[:, None]), axis=1))
         Z = -Z_vals.sum()
         M = D + beta * G + Z
 

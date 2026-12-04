@@ -93,6 +93,33 @@ class TestNEMSpatial:
         assert model.criteria_["G"] > 0
 
 
+class TestPseudoLikelihood:
+    def test_is_mixture_likelihood_without_smoothing(self):
+        G = pynem.io.read_graph(BASENAME)
+        model = NEM(n_clusters=3, beta=0.0, family="normal", init="sort")
+        model.fit(G)
+        assert model.criteria_["M"] == pytest.approx(model.criteria_["L"])
+
+    def test_is_mean_field_likelihood_at_convergence(self):
+        from scipy.special import logsumexp
+
+        from pynem.models import compute_log_density
+        from pynem.spatial import NeighborhoodSystem
+
+        G = pynem.io.read_graph(BASENAME)
+        model = NEM(n_clusters=3, beta=0.5, family="normal", init="sort",
+                    tol=1e-10, max_iter=2000)
+        model.fit(G)
+        X = np.array([G.nodes[i]["features"] for i in range(len(G))])
+        log_pf = compute_log_density(X, model.centers_, model.dispersions_,
+                                     model.proportions_, model.family)
+        context = 0.5 * NeighborhoodSystem(G).compute_all_contexts(model.membership_)
+        mean_field = (logsumexp(log_pf + context, axis=1)
+                      - logsumexp(np.log(model.proportions_) + context, axis=1)).sum()
+        assert model.criteria_["M"] == pytest.approx(mean_field, rel=1e-6)
+        assert model.criteria_["M"] != pytest.approx(model.criteria_["L"])
+
+
 class TestNCEM:
     def test_ncem(self):
         G = pynem.io.read_graph(BASENAME)
