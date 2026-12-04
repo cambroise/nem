@@ -101,9 +101,10 @@ class TestPseudoLikelihood:
         assert model.criteria_["M"] == pytest.approx(model.criteria_["L"])
 
     def test_is_mean_field_likelihood_at_convergence(self):
+        from scipy.special import logsumexp
+
         from pynem.models import compute_log_density
         from pynem.spatial import NeighborhoodSystem
-        from scipy.special import logsumexp
 
         G = pynem.io.read_graph(BASENAME)
         model = NEM(n_clusters=3, beta=0.5, family="normal", init="sort",
