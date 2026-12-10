@@ -6,8 +6,8 @@ to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Fixed
-- `M`, the pseudo-likelihood, now normalises each node's class prior with the class proportions, as the E-step does. It used to count the prior twice, once in `Z` and once in `D`.
+### Added
+- `MFL`, the mean-field likelihood, in the criteria: `M` with each node's class prior normalised by the class proportions, as the E-step does. `M` counts the prior twice, once in `Z` and once in `D`; `MFL` equals `L` at β = 0.
 
 ## [0.6.2] — 2026-12-01
 

@@ -124,7 +124,7 @@ def plot_convergence(history, criterion="U", ax=None):
     Parameters
     ----------
     history : list of dict
-        Each dict has keys 'U', 'D', 'G', 'L', 'M'.
+        Each dict has keys 'U', 'D', 'G', 'L', 'M', 'MFL'.
     criterion : str
         Which criterion to plot.
     ax : matplotlib Axes or None

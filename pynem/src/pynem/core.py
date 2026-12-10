@@ -647,7 +647,7 @@ class NEM:
         return beta
 
     def _compute_criteria(self, X, C, params, ns, beta, log_pkfki=None):
-        """Compute all criteria: U, D, G, L, M.
+        """Compute all criteria: U, D, G, L, M, MFL.
 
         ``log_pkfki`` may be supplied (it depends only on ``params``) to reuse
         the array already computed by the E-step in the same iteration.
@@ -686,13 +686,19 @@ class NEM:
             L = (max_log[finite].ravel() + np.log(np.maximum(sum_exp, PROB_FLOOR))).sum()
 
         # Z and M (Markovian pseudo-likelihood)
-        log_prior = beta * contexts + np.log(np.maximum(params["proportions"], PROB_FLOOR))
-        max_lp = np.max(log_prior, axis=1)
-        Z_vals = max_lp + np.log(np.sum(np.exp(log_prior - max_lp[:, None]), axis=1))
+        beta_con = beta * contexts
+        max_bc = np.max(beta_con, axis=1)
+        Z_vals = max_bc + np.log(np.sum(np.exp(beta_con - max_bc[:, None]), axis=1))
         Z = -Z_vals.sum()
         M = D + beta * G + Z
 
-        return {"U": U, "D": D, "G": G, "L": L, "M": M}
+        # MFL (mean-field likelihood): Z weighted by the class proportions, as in the E-step
+        log_prior = beta * contexts + np.log(np.maximum(params["proportions"], PROB_FLOOR))
+        max_lp = np.max(log_prior, axis=1)
+        log_norm = max_lp + np.log(np.sum(np.exp(log_prior - max_lp[:, None]), axis=1))
+        MFL = D + beta * G - log_norm.sum()
+
+        return {"U": U, "D": D, "G": G, "L": L, "M": M, "MFL": MFL}
 
     def _has_converged(self, C_old, C_new, crit_old, crit_new):
         """Check convergence."""
