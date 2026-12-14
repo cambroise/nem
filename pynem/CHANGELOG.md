@@ -6,6 +6,9 @@ to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `MFL`, the mean-field likelihood, in the criteria: `M` with each node's class prior normalised by the class proportions, as the E-step does. `M` counts the prior twice, once in `Z` and once in `D`; `MFL` equals `L` at β = 0.
+
 ## [0.6.2] — 2026-12-01
 
 ### Changed
