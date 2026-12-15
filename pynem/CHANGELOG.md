@@ -6,8 +6,10 @@ to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.6.3] — 2026-12-15
+
 ### Added
-- `MFL`, the mean-field likelihood, in the criteria: `M` with each node's class prior normalised by the class proportions, as the E-step does. `M` counts the prior twice, once in `Z` and once in `D`; `MFL` equals `L` at β = 0.
+- `MFL`, the mean-field likelihood, in the criteria: `M` with each node's class prior normalised by the class proportions, as the E-step does. `M` counts the prior twice, once in `Z` and once in `D`; `MFL` equals `L` at $\beta = 0$ (#16).
 
 ## [0.6.2] — 2026-12-01
 
@@ -134,7 +136,8 @@ scikit-learn-style API; no change to the clustering behaviour.
   Bernoulli families, `nem`/`ncem`/`gem`, dispersion and proportion models),
   with a scikit-learn-style API, I/O for `.str`/`.dat`/`.nei`, and visualization.
 
-[Unreleased]: https://github.com/cambroise/nem/compare/pynem-v0.6.2...HEAD
+[Unreleased]: https://github.com/cambroise/nem/compare/pynem-v0.6.3...HEAD
+[0.6.3]: https://github.com/cambroise/nem/compare/pynem-v0.6.2...pynem-v0.6.3
 [0.6.2]: https://github.com/cambroise/nem/compare/pynem-v0.6.1...pynem-v0.6.2
 [0.6.1]: https://github.com/cambroise/nem/compare/pynem-v0.6.0...pynem-v0.6.1
 [0.6.0]: https://github.com/cambroise/nem/compare/pynem-v0.5.0...pynem-v0.6.0
